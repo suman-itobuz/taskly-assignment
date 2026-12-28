@@ -153,168 +153,32 @@
             </div>
         </div>
 
-        <div class="row g-4">
-            <div class="col-12 col-lg-4 taskly-column">
+        <div class="row g-4" id="board">
+            <!-- To Do Column -->
+            <div class="col-12 col-lg-4 taskly-column" data-status="To do">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h2 class="text-name h5 fw-semibold mb-0">To do</h2>
-                    <span class="count-pill bg-secondary">3</span>
+                    <span class="count-pill bg-secondary">0</span>
                 </div>
-
-                <div class="d-flex flex-column gap-3">
-                    <div class="card taskly-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <h3 class="h6 fw-semibold mb-0">Write the homepage copy</h3>
-                                <span class="badge text-bg-danger">High</span>
-                            </div>
-                            <p class="text-secondary small mb-0">Draft the hero text and three feature blurbs.</p>
-                        </div>
-                        <div
-                            class="card-footer bg-transparent d-flex justify-content-between align-items-center py-2 px-3">
-                            <span class="small text-secondary">Due Dec 22</span>
-                            <button type="button" class="btn btn-outline-danger btn-sm " data-bs-toggle="modal"
-                                data-bs-target="#deleteTaskModal">Delete</button>
-                        </div>
-                    </div>
-
-                    <div class="card taskly-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <h3 class="h6 fw-semibold mb-0">Pick a colour palette</h3>
-                                <span class="badge text-bg-warning">Medium</span>
-                            </div>
-                            <p class="text-secondary small mb-0">Choose 1 brand colour and 2 neutrals.</p>
-                        </div>
-                        <div
-                            class="card-footer bg-transparent d-flex justify-content-between align-items-center py-2 px-3">
-                            <span class="small text-secondary">Due Dec 23</span>
-                            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#deleteTaskModal">Delete</button>
-                        </div>
-                    </div>
-
-                    <div class="card taskly-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <h3 class="h6 fw-semibold mb-0">Write the homepage copy</h3>
-                                <span class="badge text-bg-success">Low</span>
-                            </div>
-                            <p class="text-secondary small mb-0">Ask the client for SVG and PNG versions.</p>
-                        </div>
-                        <div
-                            class="card-footer bg-transparent d-flex justify-content-between align-items-center py-2 px-3">
-                            <span class="small text-secondary">Due Dec 22</span>
-                            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#deleteTaskModal">Delete</button>
-                        </div>
-                    </div>
-                </div>
+                <div class="d-flex flex-column gap-3 task-list"></div>
             </div>
 
-            <div class="col-12 col-lg-4 taskly-column">
+            <!-- In Progress Column -->
+            <div class="col-12 col-lg-4 taskly-column" data-status="In progress">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h2 class="h5 fw-semibold mb-0">In progress</h2>
-                    <span class="count-pill bg-primary">2</span>
+                    <span class="count-pill bg-primary">0</span>
                 </div>
-
-                <div class="d-flex flex-column gap-3">
-                    <div class="card taskly-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <h3 class="h6 fw-semibold mb-0">Build the navbar</h3>
-                                <span class="badge text-bg-danger">High</span>
-                            </div>
-                            <p class="text-secondary small mb-0">Brand, three links and a button.</p>
-                        </div>
-                        <div
-                            class="card-footer bg-transparent d-flex justify-content-between align-items-center py-2 px-3">
-                            <span class="small text-secondary">Due Dec 20</span>
-                            <button type="button" class="btn btn-outline-danger btn-sm " data-bs-toggle="modal"
-                                data-bs-target="#deleteTaskModal">Delete</button>
-                        </div>
-                    </div>
-
-                    <div class="card taskly-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <h3 class="h6 fw-semibold mb-0">Design the pricing cards</h3>
-                                <span class="badge text-bg-warning">Medium</span>
-                            </div>
-                            <p class="text-secondary small mb-0">Three plans side by side.</p>
-                        </div>
-                        <div
-                            class="card-footer bg-transparent d-flex justify-content-between align-items-center py-2 px-3">
-                            <span class="small text-secondary">Due Dec 23</span>
-                            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#deleteTaskModal">Delete</button>
-                        </div>
-                    </div>
-
-
-                </div>
+                <div class="d-flex flex-column gap-3 task-list"></div>
             </div>
 
-            <div class="col-12 col-lg-4 taskly-column">
+            <!-- Done Column -->
+            <div class="col-12 col-lg-4 taskly-column" data-status="Done">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h2 class="h5 fw-semibold mb-0">Done</h2>
-                    <span class="count-pill bg-success">3</span>
+                    <span class="count-pill bg-success">0</span>
                 </div>
-
-                <div class="d-flex flex-column gap-3">
-                    <div class="card taskly-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <h3 class="h6 fw-semibold mb-0 text-decoration-line-through text-secondary">Set up the
-                                    project folder
-                                </h3>
-                                <span class="badge text-bg-success">Low</span>
-                            </div>
-                            <p class="text-secondary small mb-0">index.html, css and assets.</p>
-                        </div>
-                        <div
-                            class="card-footer bg-transparent d-flex justify-content-between align-items-center py-2 px-3">
-                            <span class="small text-secondary">Due Dec 17</span>
-                            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#deleteTaskModal">Delete</button>
-                        </div>
-                    </div>
-
-                    <div class="card taskly-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <h3 class="h6 fw-semibold mb-0 text-decoration-line-through text-secondary">Add
-                                    Bootstrap from the CDN
-                                </h3>
-                                <span class="badge text-bg-success">Low</span>
-                            </div>
-                            <p class="text-secondary small mb-0">CSS link in the head.</p>
-                        </div>
-                        <div
-                            class="card-footer bg-transparent d-flex justify-content-between align-items-center py-2 px-3">
-                            <span class="small text-secondary">Due Dec 17</span>
-                            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
-                                data-bs-target="#deleteTaskModal">Delete</button>
-                        </div>
-                    </div>
-
-                    <div class="card taskly-card">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <h3 class="h6 fw-semibold mb-0 text-decoration-line-through text-secondary">Sketch the
-                                    page on paper
-                                </h3>
-                                <span class="badge text-bg-warning">Medium</span>
-                            </div>
-                            <p class="text-secondary small mb-0">One wireframe for desktop.</p>
-                        </div>
-                        <div
-                            class="card-footer bg-transparent d-flex justify-content-between align-items-center py-2 px-3">
-                            <span class="small text-secondary">Due Dec 16</span>
-                            <button type="button" class="btn btn-outline-danger btn-sm delete_card"
-                                data-bs-toggle="modal" data-bs-target="#deleteTaskModal">Delete</button>
-                        </div>
-                    </div>
-                </div>
+                <div class="d-flex flex-column gap-3 task-list"></div>
             </div>
         </div>
 
