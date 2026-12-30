@@ -201,7 +201,7 @@
     </div>
 
 
-    <!-- edit model -->
+    <!-- Edit model -->
 
     <div class="modal fade" id="editTaskModal" tabindex="-1" aria-labelledby="editTaskModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -214,26 +214,26 @@
                 <div class="modal-body">
                     <form id="editTaskForm">
                         <div class="mb-3">
-                            <label for="taskTitle" class="form-label">Title</label>
-                            <input type="text" class="form-control" id="taskTitle" placeholder="What needs doing?"
+                            <label for="editTaskTitle" class="form-label">Title</label>
+                            <input type="text" class="form-control" id="editTaskTitle" placeholder="What needs doing?"
                                 required />
                         </div>
                         <div class="mb-3">
-                            <label for="taskNotes" class="form-label">Notes</label>
-                            <textarea class="form-control" id="taskNotes" rows="3"></textarea>
+                            <label for="editTaskNotes" class="form-label">Notes</label>
+                            <textarea class="form-control" id="editTaskNotes" rows="3"></textarea>
                         </div>
                         <div class="row g-3 mb-3">
                             <div class="col-6">
-                                <label for="taskList" class="form-label">List</label>
-                                <select class="form-select" id="taskList">
+                                <label for="editTaskList" class="form-label">List</label>
+                                <select class="form-select" id="editTaskList">
                                     <option value="To do" selected>To do</option>
                                     <option value="In progress">In progress</option>
                                     <option value="Done">Done</option>
                                 </select>
                             </div>
                             <div class="col-6">
-                                <label for="taskDate" class="form-label">Due date</label>
-                                <input type="date" class="form-control" id="taskDate" />
+                                <label for="editTaskDate" class="form-label">Due date</label>
+                                <input type="date" class="form-control" id="editTaskDate" />
                             </div>
                         </div>
                         <div class="mb-3">
@@ -253,8 +253,8 @@
                             </div>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="remindDayBefore" />
-                            <label class="form-check-label" for="remindDayBefore">Remind me the day
+                            <input class="form-check-input" type="checkbox" id="editRemindDayBefore" />
+                            <label class="form-check-label" for="editRemindDayBefore">Remind me the day
                                 before</label>
                         </div>
                     </form>
@@ -262,7 +262,7 @@
 
                 <div class="modal-footer border-0 pt-0">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary btn-taskly" id="confirmAddTask">Add
+                    <button type="button" class="btn btn-primary btn-taskly" id="confirmEditTask">Edit
                         task</button>
                 </div>
             </div>

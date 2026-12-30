@@ -212,36 +212,93 @@ function handleAddTask() {
     saveTasks();
     renderTasks(tasks);
     addTaskForm.reset();
+    addTaskModal.hide();
 
 }
 
 document.getElementById("confirmAddTask").addEventListener("click", handleAddTask);
 
-addTaskForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    handleAddTask();
-});
 
 let taskIdToDelete = null;
-let taskIdoToEdit = null;
-
 // Capture task ID when delete modal opens
 const deleteModalEl = document.getElementById("deleteTaskModal");
 deleteModalEl.addEventListener("show.bs.modal", (event) => {
     const triggerBtn = event.relatedTarget;
-    console.log(triggerBtn.dataset.taskId);
+    console.log(triggerBtn);
     taskIdToDelete = triggerBtn.dataset.taskId;
 });
 
 // Delete from state + localStorage
 document.getElementById("confirm_delete").addEventListener("click", () => {
     tasks = tasks.filter((task) => task.id !== taskIdToDelete);
+    console.log(tasks);
     saveTasks();
     renderTasks(tasks);
     taskIdToDelete = null;
 });
 
+let taskIdToEdit = null;
+const editTaskForm = document.getElementById("editTaskForm");
+const editTaskModalEl = document.getElementById("editTaskModal");
+const editTaskModal = bootstrap.Modal.getOrCreateInstance(editTaskModalEl);
 
+// Pre-fill the modal when it opens
+editTaskModalEl.addEventListener("show.bs.modal", (event) => {
+    const triggerBtn = event.relatedTarget;
+
+    taskIdToEdit = triggerBtn.dataset.taskId;
+    console.log(taskIdToEdit);
+
+    const task = tasks.find((t) => t.id == taskIdToEdit);
+    console.log(task.title);
+
+
+    document.getElementById("editTaskTitle").value = task.title;
+    document.getElementById("editTaskNotes").value = task.description;
+    document.getElementById("editTaskList").value = task.status;
+
+
+
+    //  Use .checked for checkboxes
+    document.getElementById("editRemindDayBefore").checked = Boolean(task.remind);
+
+    // Find and check the matching priority radio button inside the modal
+    const priorityRadio = editTaskModalEl.querySelector(
+        `input[name="priority"][value="${task.priority}"]`
+    );
+    if (priorityRadio) {
+        priorityRadio.checked = true;
+    }
+});
+
+function handleEditTask(event) {
+    if (event) event.preventDefault();
+
+    const task = tasks.find((t) => t.id == taskIdToEdit);
+
+
+    const titleInput = document.getElementById("editTaskTitle");
+    const notesInput = document.getElementById("editTaskNotes");
+    const listSelect = document.getElementById("editTaskList");
+    const dateInput = document.getElementById("editTaskDate");
+    const remindInput = document.getElementById("editRemindDayBefore");
+    const checkedPriority = editTaskModalEl.querySelector('input[name="priority"]:checked');
+
+
+    task.status = listSelect.value;
+    task.title = titleInput.value.trim();
+    task.priority = checkedPriority ? checkedPriority.value : task.priority;
+    task.description = notesInput.value.trim();
+    task.dueDate = dateInput.value;
+    task.remind = remindInput.checked;
+
+
+    saveTasks();
+    renderTasks(tasks);
+    editTaskModal.hide();
+}
+
+document.getElementById("confirmEditTask").addEventListener("click", handleEditTask);
 
 
 // Initial render
